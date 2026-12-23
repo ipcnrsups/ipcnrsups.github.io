@@ -2,32 +2,419 @@
 <!DOCTYPE html>
 <html lang="id">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Website Saya</title>
-    <style>
-        body {
-            font-family: Arial, sans-serif;
-            background: #eef5fb;
-            text-align: center;
-            padding: 60px 20px;
-        }
-        .container {
-            background: white;
-            padding: 35px;
-            border-radius: 15px;
-            max-width: 650px;
-            margin: auto;
-        }
-        h1 { color: #1769aa; }
-        p { color: #555; }
-    </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Website Komite Pencegahan dan Pengendalian Infeksi RSUP Surabaya">
+<title>Komite PPI-PPRA | RSUP Surabaya</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'Segoe UI', Arial, sans-serif;
+    background: #f5f9fd;
+    color: #24364b;
+}
+
+/* HEADER */
+header {
+    background: #ffffff;
+    padding: 18px 7%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: 0 3px 15px rgba(0,0,0,0.05);
+    position: sticky;
+    top: 0;
+    z-index: 10;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+}
+
+.logo-icon {
+    width: 46px;
+    height: 46px;
+    border-radius: 13px;
+    background: #e7f2fc;
+    color: #1768a6;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 25px;
+}
+
+.logo h2 {
+    font-size: 16px;
+    color: #123b61;
+}
+
+.logo p {
+    font-size: 11px;
+    color: #718096;
+    margin-top: 3px;
+}
+
+nav {
+    display: flex;
+    gap: 28px;
+}
+
+nav a {
+    text-decoration: none;
+    color: #42566d;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+nav a:hover {
+    color: #1684c7;
+}
+
+/* HERO */
+.hero {
+    min-height: 570px;
+    padding: 90px 8%;
+    display: flex;
+    align-items: center;
+    background:
+    radial-gradient(circle at 85% 20%, #d5eafa 0, transparent 30%),
+    linear-gradient(120deg, #edf6fd, #ffffff 70%);
+    position: relative;
+    overflow: hidden;
+}
+
+.hero-content {
+    max-width: 750px;
+    position: relative;
+    z-index: 2;
+}
+
+.tag {
+    display: inline-block;
+    padding: 9px 17px;
+    border-radius: 30px;
+    background: #dceefa;
+    color: #1768a6;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    margin-bottom: 25px;
+}
+
+.hero h1 {
+    font-size: clamp(38px, 6vw, 65px);
+    line-height: 1.15;
+    color: #123b61;
+    margin-bottom: 20px;
+    letter-spacing: -2px;
+}
+
+.hero h1 span {
+    color: #1684c7;
+}
+
+.hero p {
+    font-size: 16px;
+    line-height: 1.9;
+    color: #61758a;
+    max-width: 590px;
+    margin-bottom: 32px;
+}
+
+.btn {
+    display: inline-block;
+    background: #176fae;
+    color: white;
+    padding: 15px 27px;
+    border-radius: 9px;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 600;
+    box-shadow: 0 8px 20px rgba(23,111,174,0.2);
+    transition: 0.3s;
+}
+
+.btn:hover {
+    background: #104c7a;
+    transform: translateY(-3px);
+}
+
+.hero-decoration {
+    position: absolute;
+    right: -100px;
+    bottom: -180px;
+    width: 550px;
+    height: 550px;
+    border: 65px solid rgba(42,139,200,0.08);
+    border-radius: 50%;
+}
+
+/* WELCOME */
+.welcome {
+    padding: 75px 8%;
+    text-align: center;
+    background: white;
+}
+
+.section-label {
+    color: #1684c7;
+    font-weight: 700;
+    font-size: 12px;
+    letter-spacing: 2px;
+    margin-bottom: 15px;
+}
+
+.welcome h2 {
+    font-size: 30px;
+    color: #123b61;
+    margin-bottom: 18px;
+}
+
+.welcome p {
+    max-width: 750px;
+    margin: auto;
+    color: #718096;
+    line-height: 1.9;
+    font-size: 15px;
+}
+
+/* VALUES */
+.values {
+    padding: 65px 8%;
+    background: #f5f9fd;
+}
+
+.values h2 {
+    text-align: center;
+    font-size: 28px;
+    color: #123b61;
+    margin-bottom: 38px;
+}
+
+.cards {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 22px;
+}
+
+.card {
+    background: white;
+    padding: 32px 25px;
+    border-radius: 14px;
+    border: 1px solid #e7eef5;
+    transition: 0.3s;
+}
+
+.card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 12px 30px rgba(30,80,120,0.09);
+}
+
+.card-icon {
+    font-size: 30px;
+    margin-bottom: 18px;
+}
+
+.card h3 {
+    color: #1768a6;
+    font-size: 17px;
+    margin-bottom: 12px;
+}
+
+.card p {
+    color: #718096;
+    font-size: 13px;
+    line-height: 1.8;
+}
+
+/* FOOTER */
+footer {
+    background: #123b61;
+    color: white;
+    text-align: center;
+    padding: 30px 20px;
+}
+
+footer h3 {
+    font-size: 16px;
+    margin-bottom: 8px;
+}
+
+footer p {
+    color: #c4d9eb;
+    font-size: 12px;
+    line-height: 1.8;
+}
+
+footer .copyright {
+    margin-top: 20px;
+    padding-top: 18px;
+    border-top: 1px solid rgba(255,255,255,0.15);
+}
+
+/* MOBILE */
+@media (max-width: 768px) {
+    header {
+        padding: 15px 5%;
+    }
+
+    nav {
+        display: none;
+    }
+
+    .hero {
+        min-height: 500px;
+        padding: 65px 7%;
+    }
+
+    .hero-decoration {
+        width: 300px;
+        height: 300px;
+        right: -150px;
+    }
+
+    .cards {
+        grid-template-columns: 1fr;
+    }
+
+    .welcome h2, .values h2 {
+        font-size: 24px;
+    }
+}
+</style>
 </head>
+
 <body>
-    <div class="container">
-        <h1>Selamat Datang!</h1>
-        <p>Ini adalah website pertama saya.</p>
-        <p>Website ini dibuat menggunakan GitHub Pages.</p>
+
+<header>
+    <div class="logo">
+        <div class="logo-icon">✚</div>
+        <div>
+            <h2>KOMITE PPI-PPRA</h2>
+            <p>RSUP SURABAYA</p>
+        </div>
     </div>
+
+    <nav>
+        <a href="#beranda">Beranda</a>
+        <a href="#tentang">Tentang</a>
+        <a href="#program">Program</a>
+    </nav>
+</header>
+
+<section class="hero" id="beranda">
+    <div class="hero-content">
+
+        <div class="tag">
+            INFECTION PREVENTION & CONTROL
+        </div>
+
+        <h1>
+            SELAMAT<br>
+            DATANG DI<br>
+            <span>WEBSITE PPI</span>
+        </h1>
+
+        <p>
+            Selamat datang di pusat informasi Pencegahan
+            dan Pengendalian Infeksi RSUP Surabaya.
+            Bersama membangun budaya keselamatan,
+            meningkatkan mutu pelayanan, dan melindungi
+            pasien, petugas, serta seluruh pengunjung rumah sakit.
+        </p>
+
+        <a href="#tentang" class="btn">
+            Jelajahi Website &nbsp; →
+        </a>
+
+    </div>
+
+    <div class="hero-decoration"></div>
+</section>
+
+<section class="welcome" id="tentang">
+
+    <div class="section-label">
+        WELCOME TO OUR WEBSITE
+    </div>
+
+    <h2>Komitmen untuk Pelayanan yang Aman</h2>
+
+    <p>
+        Pencegahan dan Pengendalian Infeksi merupakan bagian
+        penting dalam mewujudkan pelayanan kesehatan yang
+        bermutu dan berorientasi pada keselamatan pasien.
+        Melalui kolaborasi, edukasi, surveilans, dan monitoring
+        berkelanjutan, kita bersama-sama menciptakan lingkungan
+        rumah sakit yang aman dan terkendali.
+    </p>
+
+</section>
+
+<section class="values" id="program">
+
+    <h2>Fokus Program PPI</h2>
+
+    <div class="cards">
+
+        <div class="card">
+            <div class="card-icon">🧼</div>
+            <h3>Kebersihan Tangan</h3>
+            <p>
+                Membangun budaya kepatuhan kebersihan tangan
+                berdasarkan WHO 5 Moments sebagai upaya
+                utama pencegahan transmisi infeksi.
+            </p>
+        </div>
+
+        <div class="card">
+            <div class="card-icon">🛡️</div>
+            <h3>Kewaspadaan Standar</h3>
+            <p>
+                Penerapan kewaspadaan standar dan kewaspadaan
+                berdasarkan transmisi untuk melindungi pasien
+                dan tenaga kesehatan.
+            </p>
+        </div>
+
+        <div class="card">
+            <div class="card-icon">📊</div>
+            <h3>Surveilans HAIs</h3>
+            <p>
+                Pemantauan, analisis, dan evaluasi kejadian
+                infeksi terkait pelayanan kesehatan sebagai
+                dasar perbaikan mutu berkelanjutan.
+            </p>
+        </div>
+
+    </div>
+
+</section>
+
+<footer>
+    <h3>KOMITE PPI-PPRA RSUP SURABAYA</h3>
+    <p>
+        Pencegahan dan Pengendalian Infeksi<br>
+        Bersama Mewujudkan Pelayanan Kesehatan yang Aman
+    </p>
+
+    <div class="copyright">
+        © 2026 Komite PPI-PPRA RSUP Surabaya.
+        All Rights Reserved.
+    </div>
+</footer>
+
 </body>
 </html>
